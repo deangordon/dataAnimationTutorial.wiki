@@ -1,4 +1,4 @@
-#Lab 02- The Population Hose
+# Lab 02- The Population Hose
 In this lab we will be using the `gganimate` function `transition_reveal` to draw time-series data one at a time. Unlike the last exercise, the data isn’t in quite the right format and we have a lot more work to do with the plot to get the appearance correct.
 We’re going to import population estimates from the past and for the future and merge these 2 datasets into 1 dataset.
 ## Section 1
@@ -9,8 +9,10 @@ We’re going to import population estimates from the past and for the future an
 5.	We’re going to remove the legend and instead plot the estimate variant names at the end of the lines: add the line `theme(legend.position="none")` to remove the legend.
 (In Lab01, we added `show.legend=FALSE` to the geom_point())
 6.	There are a number of ways to add annotations to a chart. As we want to add 14 of them, we need a fairly automatic way. We are going to create a dataset for just the last points in the line. Add, above the ggplot, the following: 
-`    dLast <- allData %>%
-    filter(Year == max(Year))`
+```
+    dLast <- allData %>%
+    filter(Year == max(Year))
+```
 and run it
 7.	Now within the ggplot, add: `geom_text(data=dLast,aes(x=Year,y=Population, label=Variant, group=Variant), hjust=0)`
 (hjust is horizontal justification. 0 will align the text at the left of the data point)
@@ -21,8 +23,11 @@ and run it
 2.	We know how to make it stop at the end, so we’ll do that first: put the ggplot into a variable and call `animate(g, fps=3, renderer = gifski_renderer(loop=FALSE), height = 800, width = 800)`. 
 (I have increased the height to reduce the overlapping of the variant names)
 3.	I think the animation would work better if it drew one line at a time. To do this, we will need to create a new variable to define the order of each point to be plotted, and use that in the `transition_reveal` function instead of Year.
-4.	Add the following lines before the variable dLast is set: `allData <- allData %>%  arrange(Variant, Year) 
-allData$order <- seq(1:nrow(allData))`
+4.	Add the following lines before the variable dLast is set: 
+```
+allData <- allData %>%  arrange(Variant, Year) 
+allData$order <- seq(1:nrow(allData))
+```
 5.	Update the animation to use the new property, `order`.
 ## Section 3
 Now we mainly want to change the appearance of the chart, rather than the animation. 
@@ -37,7 +42,8 @@ Now we mainly want to change the appearance of the chart, rather than the animat
 ` scale_colour_manual(values = pal)`
 ## Section 4
 We have our animation largely working, but let’s control the order the lines are shown and rename the lines with shorter names. There’s a lot of code for this, all to be run immediately after `allData <- rbind(pastData, projections)`:
-`allData$Variant <- ordered(allData$Variant, levels = c("Starting population",
+```
+allData$Variant <- ordered(allData$Variant, levels = c("Starting population",
                                                   "Principal projection",
                                                  "Moderately high life expectancy variant", "Moderately low life expectancy variant",
                                                  "High life expectancy variant", "Low life expectancy variant", 
@@ -56,7 +62,7 @@ levels(allData$Variant) <- c("Recent Estimates",
                           "High migration", "Low migration",
                           "High population","Low population", 
                           "Zero net migration")
-`
+```
 
 Let’s make the line for historical data a bit thicker. After the aes is declared in the geom_line(), add in a size parameter as follows:
 `size=ifelse(allData$Variant=="Recent Estimates",2.5,1)`
