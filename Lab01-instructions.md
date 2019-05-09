@@ -5,8 +5,14 @@ This lab assumes you have R Studio installed and are running R version 3.1 or gr
 1.	Download lab01.R and place it in your Documents folder. (Subsequent tutorials assume you'll do this for lab02 and lab03)
 2.	Open R Studio
 3.	Find the panel that has tabs _File, Plots, Packages, Help_ and _Viewer_
+
+![](https://github.com/deangordon/dataAnimationTutorial/blob/master/lab01packages.png)
+
 4.	Select the _Packages_ tab and click the _install_ button, near the top.
 5.	Enter _gganimate_ in the Packages dialogue
+
+![](https://github.com/deangordon/dataAnimationTutorial/blob/master/lab01packages.png)
+
 6.	Click _Install_. Also install _gapminder, gifski, png, tidyverse_ and _RColorBrewer_ in the same way (pay attention to the case of these packages)
 7.	Set your working directory to the Training folder you downloaded. Use the `setwd()` command, and put the directory name in double quotes. Anywhere there is a / replace with //. E.g. `setwd(“C://users//123456//Documents//Training”)`
 8.	Open the file Lab01.R with R Studio. It will be in the Training folder you unzipped earlier.
@@ -16,6 +22,8 @@ Lab01.R contains partial code to create an animation of a bubble chart of GDP ve
 1.	Select all of the code in the file and run it
 a.	There is a run button above the code, or you can press Crtl + Enter
 b.	You might get some warning messages related to your version of R – ignore these
+
+![](https://github.com/deangordon/dataAnimationTutorial/blob/master/lab01run.png)
  
 2.	Congratulations, in about 30 seconds you should have your first data animation
 3.	Enter the command `head(gapminder)` in the Console window
