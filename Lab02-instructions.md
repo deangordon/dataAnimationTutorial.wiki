@@ -12,8 +12,9 @@ We’re going to import population estimates from the past and for the future an
 ```
     dLast <- allData %>%
     filter(Year == max(Year))
-```
+``` 
 and run it
+
 7.	Now within the ggplot, add: `geom_text(data=dLast,aes(x=Year,y=Population, label=Variant, group=Variant), hjust=0)`
 (hjust is horizontal justification. 0 will align the text at the left of the data point)
 8.	Since the labels are not on the chart, we’re going to expand the x-axis scale. Within the ggplot add `scale_x_continuous(expand = expand_scale(add=c(0,28)))`
