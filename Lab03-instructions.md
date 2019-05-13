@@ -5,8 +5,8 @@ We will create a moving bar chart based on Gross Value Added measure of industri
 # Section 1
 1.	Create a new R script in the correct folder and name it Lab03.R
 2.	Include libraries `tidyverse` and `gganimate`
-3.	Create a variable, `gva` from the data in `gva.csv` (see read.csv in Lab02)
-4.	Use the `gather` function to gather all of the variables other than `SIC07.description`. Name the key `Year` and the value `value`
+3.	Create a variable, `gva` from the data in `gva.csv` (see read.csv in [Lab02](https://github.com/deangordon/dataAnimationTutorial/blob/master/lab02/Lab02.solution.R) line 8)
+4.	Use the `gather` function to gather all of the variables other than `SIC07.description`. Name the key `Year` and the value `value` (Lab02 line 9)
 5.	Convert the `Year` and `value` variable to numbers (rather than character or factor):
 ```
 gva$Year <- parse_number(gva$Year)
@@ -20,7 +20,7 @@ gva <- gva %>%
   mutate(rank = min_rank(-value) * 1.0 ) %>%
   filter(rank <= 20)
 ```
-7.	So that we can design the plot more easily, create a variable, `gap14` as follows:
+7.	So that we can design the plot more easily, create a variable, `gva14` as follows:
 `gva14 <- gva %>% filter(Year==2014)`
 ## Section 2
 1.	Create a static graph. We’re going to create this chart by flipping the axis at some point, so start by creating a `ggplot` with the `gva14` dataset. In the aesthetic, put rank on the x axis and also in the aesthetic specify `fill = as.factor(SIC07.description)`. (Colour refers to line or text, fill to shapes)
