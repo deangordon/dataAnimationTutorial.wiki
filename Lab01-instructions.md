@@ -20,8 +20,8 @@ This lab assumes you have R Studio installed and are running R version 3.1 or gr
 ## Section 2
 Lab01.R contains partial code to create an animation of a bubble chart of GDP versus Life Expectancy over time. 
 1.	Select all of the code in the file and run it
-a.	There is a run button above the code, or you can press Crtl + Enter
-b.	You might get some warning messages related to your version of R – ignore these
+  * There is a run button above the code, or you can press Crtl + Enter
+  * You might get some warning messages related to your version of R – ignore these
 
 ![](https://github.com/deangordon/dataAnimationTutorial/blob/master/lab01run.png)
  
