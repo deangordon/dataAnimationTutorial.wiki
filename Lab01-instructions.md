@@ -2,7 +2,7 @@
 ## Setting up your machine
 This lab assumes you have R Studio installed and are running R version 3.1 or greater (tested on 3.4.3, documentation indicates should work on 3.1). Packages referred to below need to be reasonably up-to-date, for example, ggplot2 (part of tidyverse) needs to be version 3.0.0 or greater.
 ## Section 1
-1.	Download lab01.R and place it in your Documents folder. (Subsequent tutorials assume you'll do this for lab02 and lab03)
+1.	Download lab01.R and place it in your Documents folder. (Subsequent tutorials assume you'll do this for lab02 and lab03). To download lab01.R, you will need to download the whole project as a zip file from the [home page](https://github.com/deangordon/dataAnimationTutorial), using the green button.
 2.	Open R Studio
 3.	Find the panel that has tabs _File, Plots, Packages, Help_ and _Viewer_
 
