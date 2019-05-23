@@ -17,7 +17,7 @@ gva$value <- parse_number(gva$value)
 gva <- gva %>%
   group_by(Year) %>%
   # The * 1.0 makes it possible to have non-integer ranks while sliding
-  mutate(rank = min_rank(-value) * 1.0 ) %>%
+  mutate(rank = rank(-value, ties.method="random") * 1.0 ) %>%
   filter(rank <= 20)
 ```
 7.	So that we can design the plot more easily, create a variable, `gva14` as follows:
