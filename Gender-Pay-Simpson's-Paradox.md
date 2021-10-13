@@ -2,4 +2,6 @@ Based on the data from the 2020 Annual Survey of Hours and Earnings (ASHE) publi
 
 I'll not discuss the paradox anymore, as I hope the gif below will help you to understand how this is possible. 
 
+R code is [here](https://github.com/deangordon/dataAnimationTutorial/blob/master/animationCode.R)
+
 ![Gender Pay GIF](https://github.com/deangordon/dataAnimationTutorial/blob/master/genderPay.gif)
